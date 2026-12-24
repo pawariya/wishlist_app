@@ -1,14 +1,11 @@
 # My Wishlist
 
-A personal wishlist for saving products, organizing lists, and sharing them.
+A SwiftUI iPhone app for saving products, organizing lists, and sharing them.
 
-This first version is the skeleton: sign in locally, keep more than one list, and add products to a grid.
+## Open it
 
-## Getting started
+1. Open `ios/MyWishlist.xcodeproj` in Xcode.
+2. Choose an iPhone simulator.
+3. Press Run.
 
-```bash
-npm install
-npm run dev
-```
-
-Open [http://localhost:3000](http://localhost:3000).
+The first screens are sign-in, the wishlist board, adding a product, and creating another list. Data stays on the device in `UserDefaults`.
