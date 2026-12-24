@@ -1,26 +1,606 @@
-@import "tailwindcss";
-
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --ink: #050505;
+  --paper: #fbfbfa;
+  --muted: #747474;
+  --line: 2px solid var(--ink);
+  --cellLine: 1px solid #d9d9d6;
+  --thin: 1px solid #d8d8d8;
+  --mono: Consolas, Menlo, Monaco, "Courier New", monospace;
+  --sans: Arial, Helvetica, sans-serif;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+* {
+  box-sizing: border-box;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+html,
+body {
+  margin: 0;
+  min-height: 100%;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--sans);
+}
+
+button,
+input {
+  font: inherit;
+}
+
+button {
+  border: 0;
+  color: inherit;
+  background: none;
+  cursor: pointer;
+}
+
+input {
+  width: 100%;
+  min-height: 42px;
+  padding: 10px 14px;
+  border: 1px solid #d8d8d8;
+  border-radius: 8px;
+  background: #fff;
+  outline: none;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+input:focus {
+  border-color: var(--ink);
+  box-shadow: 0 0 0 3px rgba(0, 0, 0, 0.08);
+}
+
+label {
+  display: block;
+  margin: 14px 0 7px;
+  font-size: 15px;
+}
+
+.loginView {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 40px 18px;
+  background: #fff;
+}
+
+.loginStack {
+  width: min(100%, 360px);
+  text-align: center;
+}
+
+.avatar {
+  width: 92px;
+  height: 92px;
+  margin: 0 auto 24px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  border: 1px solid #eee;
+  background: #fff;
+  color: var(--ink);
+  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.14);
+}
+
+.avatar svg,
+.avatar span {
+  width: 58%;
+  height: 58%;
+  display: grid;
+  place-items: center;
+  font-family: var(--mono);
+  font-size: 28px;
+}
+
+h1 {
+  margin: 0 0 32px;
+  font-family: var(--mono);
+  font-size: clamp(32px, 4vw, 44px);
+  font-weight: 400;
+  letter-spacing: 0;
+}
+
+.authCard {
+  width: 100%;
+  padding: 22px;
+  text-align: left;
+  border: var(--thin);
+  border-radius: 6px;
+  background: #fff;
+}
+
+.authTabs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin-bottom: 18px;
+}
+
+.authTabs button {
+  min-height: 38px;
+  border-bottom: 2px solid transparent;
+  font-family: var(--mono);
+  transition: border-color 0.15s ease;
+}
+
+.authTabs .active {
+  border-bottom-color: var(--ink);
+}
+
+.darkButton,
+.solidButton {
+  min-height: 42px;
+  border-radius: 7px;
+  background: #2f2f2f;
+  color: #fff;
+  transition: opacity 0.15s ease, transform 0.1s ease;
+}
+
+.darkButton:hover,
+.solidButton:hover {
+  opacity: 0.86;
+}
+
+.darkButton:active,
+.solidButton:active {
+  transform: scale(0.98);
+}
+
+.darkButton {
+  width: 100%;
+  margin-top: 20px;
+}
+
+.forgotButton {
+  margin-top: 20px;
+  padding: 0;
+  text-decoration: underline;
+}
+
+.tagline {
+  margin-top: 40px;
+  font-family: var(--mono);
+  font-size: 22px;
+  line-height: 1.2;
+}
+
+.appShell {
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: 168px 1fr;
+  grid-template-rows: 130px 1fr;
+  background: var(--paper);
+}
+
+.cornerCell {
+  position: relative;
+  grid-column: 1;
+  grid-row: 1;
+}
+
+.plusButton {
+  width: 100%;
+  height: 100%;
+  display: grid;
+  place-items: center;
+  background: var(--ink);
+  border-right: var(--line);
+  border-bottom: var(--line);
+  transition: background 0.15s ease;
+}
+
+.plusButton:hover {
+  background: #1c1c1c;
+}
+
+.plusButton span {
+  position: relative;
+  width: 78px;
+  height: 78px;
+}
+
+.plusButton span::before,
+.plusButton span::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 0;
+  width: 78px;
+  height: 4px;
+  background: #fff;
+  border-radius: 999px;
+  transform: translateY(-50%);
+}
+
+.plusButton span::after {
+  transform: translateY(-50%) rotate(90deg);
+}
+
+.menuScrim {
+  position: fixed;
+  inset: 0;
+  z-index: 9;
+}
+
+.cornerMenu {
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 0;
+  z-index: 10;
+  display: grid;
+  gap: 2px;
+  min-width: 190px;
+  padding: 6px;
+  border: var(--line);
+  border-radius: 8px;
+  background: #fff;
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.14);
+}
+
+.cornerMenu button {
+  min-height: 40px;
+  padding: 0 12px;
+  border-radius: 5px;
+  text-align: left;
+  font-family: var(--mono);
+  font-size: 14px;
+  color: var(--ink);
+  transition: background 0.12s ease;
+}
+
+.cornerMenu button:hover,
+.cornerMenu button:focus-visible {
+  background: #f2f2f0;
+}
+
+.topbar {
+  grid-column: 2;
+  grid-row: 1;
+  height: 100%;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  border-bottom: var(--line);
+  background: #fff;
+}
+
+.tabs {
+  display: flex;
+  min-width: 0;
+  overflow-x: auto;
+}
+
+.wishlistTab {
+  min-width: min(420px, 48vw);
+  height: 100%;
+  display: flex;
+  align-items: center;
+  padding: 0 24px;
+  border-right: var(--line);
+  font-family: var(--mono);
+  font-size: clamp(26px, 3vw, 42px);
+  text-align: left;
+  text-transform: uppercase;
+  white-space: nowrap;
+  transition: background 0.15s ease;
+}
+
+.wishlistTab span {
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  border-bottom: 2px solid var(--ink);
+}
+
+.wishlistTab.selected {
+  background: #f7f7f4;
+}
+
+.accountBar {
+  min-width: 360px;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 34px;
+  padding: 0 22px;
+  border-left: var(--line);
+  font-family: var(--mono);
+  font-size: 34px;
+  white-space: nowrap;
+}
+
+.smallAvatar {
+  flex: 0 0 auto;
+  width: 92px;
+  height: 92px;
+  margin: 0;
+  transform: scale(0.95);
+}
+
+.gridWrap {
+  grid-column: 1 / -1;
+  grid-row: 2;
+  overflow: auto;
+  background: var(--paper);
+}
+
+.productGrid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(240px, 1fr));
+  grid-auto-rows: 420px;
+  min-width: 960px;
+  border-top: var(--cellLine);
+  border-left: var(--cellLine);
+}
+
+.productCell {
+  display: grid;
+  justify-items: center;
+  align-content: start;
+  padding: 44px 26px 24px;
+  border-right: var(--cellLine);
+  border-bottom: var(--cellLine);
+  position: relative;
+}
+
+.productCard {
+  width: min(100%, 300px);
+  text-align: center;
+  font-family: var(--mono);
+}
+
+.productCard img,
+.productFallback {
+  width: 100%;
+  height: 260px;
+  display: block;
+  margin: 0 auto 22px;
+  object-fit: contain;
+}
+
+.productFallback {
+  display: grid;
+  place-items: center;
+  border: 1px solid #efefef;
+  background: #fff;
+  font-size: 100px;
+}
+
+.productName {
+  display: inline;
+  color: var(--ink);
+  font-size: 20px;
+  line-height: 1.2;
+  text-decoration: none;
+  word-break: break-word;
+}
+
+.brandWord {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+
+.productPrice {
+  margin: 8px 0 0;
+  font-size: 17px;
+}
+
+.delivery {
+  margin: 10px 0 0;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.cellActions {
+  opacity: 0;
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  display: flex;
+  gap: 8px;
+  transition: opacity 0.16s ease;
+}
+
+.productCell:hover .cellActions,
+.productCell:focus-within .cellActions {
+  opacity: 1;
+}
+
+.cellActions button {
+  min-width: 42px;
+  height: 38px;
+  padding: 0 10px;
+  border: 1px solid var(--ink);
+  border-radius: 999px;
+  background: #fff;
+  font-family: var(--mono);
+  font-size: 13px;
+  transition: background 0.12s ease;
+}
+
+.cellActions button:hover {
+  background: #f2f2f0;
+}
+
+.emptyState {
+  max-width: 520px;
+  margin: 70px auto 0;
+  text-align: center;
+  font-family: var(--mono);
+  font-size: 24px;
+  line-height: 1.25;
+  position: relative;
+  z-index: 1;
+}
+
+.modalBackdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  display: grid;
+  place-items: center;
+  padding: 18px;
+  background: rgba(255, 255, 255, 0.74);
+  backdrop-filter: blur(4px);
+}
+
+.modal {
+  width: min(100%, 520px);
+  max-height: min(760px, 92vh);
+  overflow: auto;
+  padding: 24px;
+  border: var(--line);
+  background: #fff;
+  box-shadow: 10px 10px 0 var(--ink);
+}
+
+.modal h2 {
+  margin: 0 0 8px;
+  font-family: var(--mono);
+  font-size: 30px;
+  font-weight: 400;
+}
+
+.modal p {
+  margin: 0 0 18px;
+  color: #555;
+  line-height: 1.45;
+}
+
+.modalActions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-top: 18px;
+}
+
+.lightButton {
+  min-height: 42px;
+  border: 1px solid var(--ink);
+  border-radius: 6px;
+  background: #fff;
+  transition: background 0.12s ease;
+}
+
+.lightButton:hover {
+  background: #f2f2f0;
+}
+
+.shareLink {
+  margin-top: 14px;
+  padding: 12px;
+  border: 1px dashed var(--ink);
+  overflow-wrap: anywhere;
+  background: #fafafa;
+  font-family: var(--mono);
+  font-size: 14px;
+}
+
+.savedShares {
+  display: grid;
+  gap: 10px;
+  margin-top: 18px;
+}
+
+.savedShares a {
+  padding: 12px;
+  border: 1px solid #ddd;
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.toast {
+  position: fixed;
+  right: 22px;
+  bottom: 22px;
+  z-index: 20;
+  max-width: 340px;
+  padding: 14px 18px;
+  background: var(--ink);
+  color: #fff;
+  font-family: var(--mono);
+  box-shadow: 6px 6px 0 rgba(0, 0, 0, 0.16);
+}
+
+@media (max-width: 900px) {
+  .appShell {
+    grid-template-columns: 86px 1fr;
+    grid-template-rows: 98px 1fr;
+  }
+
+  .plusButton span,
+  .plusButton span::before,
+  .plusButton span::after {
+    width: 48px;
+  }
+
+  .wishlistTab {
+    min-width: 310px;
+    padding: 0 16px;
+    font-size: 28px;
+  }
+
+  .accountBar {
+    min-width: 160px;
+    gap: 12px;
+    font-size: 0;
+  }
+
+  .smallAvatar {
+    width: 70px;
+    height: 70px;
+  }
+
+  .productGrid {
+    grid-template-columns: repeat(2, minmax(220px, 1fr));
+    grid-auto-rows: 360px;
+    min-width: 0;
+  }
+
+  .productCell {
+    padding: 36px 18px 22px;
+  }
+
+  .productCard img,
+  .productFallback {
+    height: 220px;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Consolas, Menlo, Monaco, "Courier New", monospace;
+@media (max-width: 560px) {
+  .appShell {
+    grid-template-columns: 64px 1fr;
+    grid-template-rows: 64px 1fr;
+  }
+
+  .plusButton span,
+  .plusButton span::before,
+  .plusButton span::after {
+    width: 30px;
+  }
+
+  .plusButton span::before,
+  .plusButton span::after {
+    height: 3px;
+  }
+
+  .cornerMenu {
+    min-width: 160px;
+    font-size: 13px;
+  }
+
+  .wishlistTab {
+    min-width: 220px;
+    font-size: 20px;
+    padding: 0 14px;
+  }
+
+  .accountBar {
+    display: none;
+  }
+
+  .productGrid {
+    grid-template-columns: 1fr;
+    grid-auto-rows: 340px;
+  }
 }
